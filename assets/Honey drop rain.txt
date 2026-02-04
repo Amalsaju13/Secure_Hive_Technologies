@@ -1,0 +1,301 @@
+<div id="honey-container"></div>
+
+<script>
+function dropHoney() {
+  for (let i = 0; i < 65; i++) {
+    const drop = document.createElement("div");
+    drop.className = "honey-drop";
+
+    drop.style.left = Math.random() * window.innerWidth + "px";
+    drop.style.width = (10 + Math.random() * 8) + "px";
+    drop.style.height = (18 + Math.random() * 14) + "px";
+    drop.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+    document.body.appendChild(drop);
+
+    setTimeout(() => {
+      drop.remove();
+    }, 5000);
+  }
+}
+
+/* run every 10 seconds */
+setInterval(dropHoney, 5000);
+
+/* optional: first drop on page load */
+dropHoney();
+</script>
+
+
+
+
+
+.honey-drop {
+  position: fixed;
+  top: -20px;
+  border-radius: 50% 50% 60% 60%;
+  background: radial-gradient(circle at 30% 30%, #ffdf70, #ffdf70);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: honey-fall 3.5s linear forwards;
+  z-index: 999;
+}
+
+@keyframes honey-fall {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+
+
+-----------------------------------------------
+
+
+
+<script>
+  const honeyImage = "assets/images/Honey Drop.png"; // your image path
+  const container = document.getElementById("honey-container");
+
+  function createHoneyDrops(count = 38) {
+    for (let i = 0; i < count; i++) {
+      const drop = document.createElement("img");
+      drop.src = honeyImage;
+      drop.className = "honey-drop";
+
+      drop.style.left = Math.random() * 100 + "vw";
+      drop.style.animationDuration = 3 + Math.random() * 2 + "s";
+      drop.style.width = 14 + Math.random() * 10 + "px";
+
+      container.appendChild(drop);
+
+      setTimeout(() => drop.remove(), 5000);
+    }
+  }
+
+  // initial drop
+  createHoneyDrops();
+
+  // repeat every 10 seconds
+  setInterval(() => {
+    createHoneyDrops();
+  }, 5000);
+</script>
+
+
+
+
+
+/* Container covers full page but avoids header */
+#honey-container {
+  position: fixed;
+  top: 80px;              /* adjust to your header height */
+  left: 0;
+  width: 100%;
+  height: calc(100% - 80px);
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+/* Individual honey drop */
+.honey-drop {
+  position: absolute;
+  top: -40px;
+  width: 18px;            /* small drop */
+  opacity: 0.9;
+  animation: honeyFall linear forwards;
+}
+
+@keyframes honeyFall {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(110vh) scale(0.95);
+    opacity: 0;
+  }
+}
+
+
+
+---------------------------------------------------------------------
+
+
+ (function honeyRain() {
+
+  function dropHoney() {
+    const d = document.createElement("div");
+    d.className = "honey-drop";
+
+    const size = Math.random() * 12 + 10;
+    d.style.width = size + "px";
+    d.style.height = size * 1.4 + "px";
+
+    d.style.left = Math.random() * window.innerWidth + "px";
+    d.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(d);
+
+    setTimeout(() => d.remove(), 8000);
+  }
+
+  // continuous rain
+  setInterval(() => {
+    for (let i = 0; i < 6; i++) {
+      dropHoney();
+    }
+  }, 1000);
+
+})();
+
+
+
+
+.honey-drop {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  z-index: 9999;
+
+  background-image: url("../images/Honey Drop.png"); 
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  animation: honey-fall linear forwards;
+}
+
+@keyframes honey-fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0.9;
+  }
+}
+
+
+---------------------------------------------------
+(function honeyRain() {
+
+  function dropHoney() {
+    const drop = document.createElement("div");
+    drop.className = "honey-drop";
+
+    const size = Math.random() * 12 + 10;
+    drop.style.width = size + "px";
+    drop.style.height = size * 1.4 + "px";
+
+    drop.style.left = Math.random() * window.innerWidth + "px";
+    drop.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(drop);
+
+    setTimeout(() => drop.remove(), 9000);
+  }
+
+  // 🌧️ gentle continuous honey rain with SMALL delay
+  setInterval(() => {
+    dropHoney();
+  }, 250);   // 🔹 delay between drops (try 200–400)
+
+})();
+
+**************************
+use above css --same one
+**************************
+
+---------------------------------------------------
+
+(function honeyRain() {
+
+  let rainInterval;
+
+  function dropHoney() {
+    const drop = document.createElement("div");
+    drop.className = "honey-drop";
+
+    const size = Math.random() * 12 + 10;
+    drop.style.width = size + "px";
+    drop.style.height = size * 1.4 + "px";
+
+    drop.style.left = Math.random() * window.innerWidth + "px";
+    drop.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(drop);
+
+    setTimeout(() => drop.remove(), 9000);
+  }
+
+  //  start honey rain
+  rainInterval = setInterval(dropHoney, 250);
+
+  //  stop after 20 seconds
+  setTimeout(() => {
+    clearInterval(rainInterval);
+  }, 20000);
+
+})();
+
+
+----------------------------------------------------------------
+(function honeyRain() {
+
+  let rainInterval;
+
+  function dropHoney() {
+    const drop = document.createElement("div");
+    drop.className = "honey-drop";
+
+    const size = Math.random() * 12 + 10;
+    drop.style.width = size + "px";
+    drop.style.height = size * 1.4 + "px";
+
+    drop.style.left = Math.random() * window.innerWidth + "px";
+    drop.style.animationDuration = (Math.random() * 3 + 4) + "s";
+
+    document.body.appendChild(drop);
+
+    setTimeout(() => drop.remove(), 9000);
+  }
+
+  //  start honey rain
+  rainInterval = setInterval(dropHoney, 250);
+
+  //  stop after 20 seconds
+  setTimeout(() => {
+    clearInterval(rainInterval);
+  }, 20000);
+
+})();
+
+
+
+
+.honey-drop {
+  position: fixed;
+  top: -40px;
+  pointer-events: none;
+  z-index: 9999;
+
+  background-image: url("../images/Honey Drop.png"); 
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  animation: honey-fall linear forwards;
+}
+
+@keyframes honey-fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0.9;
+  }
+}
+
+
+
+
